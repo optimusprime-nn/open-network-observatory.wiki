@@ -2,7 +2,7 @@
 
 Network map, traffic (NetFlow, IPFIX, sFlow), discovery, monitoring and
 alerts, for Windows, Linux, FreeBSD and OPNsense. These pages are the
-documentation of release **v0.1.19**, copied from `docs/` in the source; edits
+documentation of release **v0.1.20**, copied from `docs/` in the source; edits
 made here are replaced at the next release.
 
 - **Start here:** [ONO user guide](USER_GUIDE)
