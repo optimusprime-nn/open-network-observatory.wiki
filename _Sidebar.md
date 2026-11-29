@@ -16,6 +16,7 @@
 - [NetFlow v9 protocol notes](NETFLOW_V9)
 - [OpenWrt access points](OPENWRT)
 - [OPNsense and FreeBSD integration](OPNSENSE_FREEBSD)
+- [Package repository](PACKAGE_REPO)
 - [Proxmox VE](PROXMOX)
 - [Security](SECURITY)
 - [Single sign-on (OpenID Connect)](SSO)

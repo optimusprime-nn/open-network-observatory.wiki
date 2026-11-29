@@ -64,7 +64,7 @@ ip,label,kind,site,tags,notes,monitored,mac,hostname
 192.168.2.96,pve1,server,,hypervisor,"Proxmox host, server room",yes,,pve1.example.net
 192.168.2.100,Downstairs AP,access_point,,wifi,"BPi R4, downstairs",yes,,
 192.168.2.41,C200 camera (Dining Room),iot,,camera,TP-Link C200,,a4:2b:b0:12:34:56,
-192.168.2.110,pvenas IPMI,server,,ipmi,Supermicro BMC,no,,
+192.168.2.110,pve-nas IPMI,server,,ipmi,Supermicro BMC,no,,
 ```
 
 If ONO has not seen 192.168.2.100 or 192.168.2.110 yet, those two rows are

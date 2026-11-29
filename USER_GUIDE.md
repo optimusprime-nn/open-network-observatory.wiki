@@ -160,7 +160,7 @@ ONO runs as the unprivileged user `ono`, so ICMP is not available and
 discovery uses TCP probes and ARP. The config file is read-only for that user,
 so Settings in the dashboard cannot save; run `chown ono
 /usr/local/etc/ono/ono.toml` if you want to edit settings there. Logs go to
-`/var/log/messages`. More: [packaging/freebsd/README.md](https://github.com/optimusprime-nn/open-network-observatory/blob/v0.1.17/packaging/freebsd/README.md).
+`/var/log/messages`. More: [packaging/freebsd/README.md](https://github.com/optimusprime-nn/open-network-observatory/blob/v0.1.18/packaging/freebsd/README.md).
 
 ### OPNsense
 
@@ -169,10 +169,26 @@ FreeBSD 15.1); the newest plugin changes (certificate choice, extra host
 names) are not yet verified there. Take a configuration backup (or a
 snapshot) first.
 
-There are two packages, installed in this order:
+There are two packages: `ono` (the program and its service) and `os-ono`
+(the plugin: settings pages in the OPNsense GUI).
 
-- `ono`: the program and its service.
-- `os-ono`: the plugin (settings pages in the OPNsense GUI).
+**From the ONO package repository (recommended).** Add it once, as root on
+the firewall:
+
+```sh
+mkdir -p /usr/local/etc/pkg/keys
+fetch -o /usr/local/etc/pkg/keys/ono.pub https://optimusprime-nn.github.io/open-network-observatory/ono.pub
+fetch -o /usr/local/etc/pkg/repos/ONO.conf https://optimusprime-nn.github.io/open-network-observatory/ONO.conf
+pkg update -f
+```
+
+Then install **os-ono** under **System > Firmware > Plugins**; it brings
+`ono` with it. Updates arrive with the regular firmware updates. If you
+installed by hand before, run `pkg install -f ono os-ono` once so the
+packages come from the repository. Details: [PACKAGE_REPO.md](PACKAGE_REPO).
+Then continue at step 4 below.
+
+**By hand**, in this order:
 
 1. Find your FreeBSD major release on the firewall:
 
@@ -193,7 +209,7 @@ There are two packages, installed in this order:
 
    System > Firmware > Plugins then lists it as "orphaned" from an "unknown
    repository". That is expected for a package installed by hand. Firmware
-   updates do not update it.
+   updates do not update it. The package repository above avoids that.
 4. Go to **Services > Network Observatory > Settings**. The tabs are
    **General**, **NetFlow**, **Discovery**, **SNMP**, **Proxmox**, **VMware**,
    **Storage** and **Alerts**.
@@ -353,7 +369,13 @@ nothing needs to be set in ONO.
 Some bridges pass LLDP on (MikroTik RouterOS does), so the switch port facing
 one also hears the devices behind it. When the device on the cable is read
 over SNMP too and lists that port as its own neighbour, ONO draws only that
-cable; the others hang off the bridge where it hears them.
+cable; the others hang off the bridge where it hears them. This works when
+the switch names the port differently in LLDP and CDP (NX-OS: `Eth1/21` and
+`Ethernet1/21`) and when the switch does not list the bridge at all.
+
+A server running `lldpd` sends each interface's MAC address as its port ID;
+ONO counts those MACs as the server's own, so a second NIC is not drawn as a
+VM hanging off the server.
 
 ### Switch MAC tables
 
@@ -951,11 +973,12 @@ version that answered.
 
 | Document | What it covers |
 | --- | --- |
-| [README.md](https://github.com/optimusprime-nn/open-network-observatory/blob/v0.1.17/README.md) | Feature list, commands, building from source |
+| [README.md](https://github.com/optimusprime-nn/open-network-observatory/blob/v0.1.18/README.md) | Feature list, commands, building from source |
 | [CONFIG.md](CONFIG) | Every `ono.toml` setting |
 | [OPNSENSE_FREEBSD.md](OPNSENSE_FREEBSD) | OPNsense and FreeBSD install, plugin, certificates, diagnosis |
-| [packaging/freebsd/README.md](https://github.com/optimusprime-nn/open-network-observatory/blob/v0.1.17/packaging/freebsd/README.md) | FreeBSD package layout and rc.d options |
+| [packaging/freebsd/README.md](https://github.com/optimusprime-nn/open-network-observatory/blob/v0.1.18/packaging/freebsd/README.md) | FreeBSD package layout and rc.d options |
 | [DEVICE_IMPORT.md](DEVICE_IMPORT) | CSV import and removing devices |
+| [PACKAGE_REPO.md](PACKAGE_REPO) | The signed package repository: add it to a firewall, how releases are published |
 | [PROXMOX.md](PROXMOX) | Proxmox VE token, certificate and what is read |
 | [VMWARE.md](VMWARE) | VMware vCenter / ESXi account, certificate and what is read |
 | [CISCO.md](CISCO) | Cisco IOS / NX-OS: what is read, SNMP setup for every VLAN, backups |
@@ -973,4 +996,4 @@ version that answered.
 | [STORAGE.md](STORAGE) | Database, retention, recovery |
 | [BENCHMARKS.md](BENCHMARKS) | Measured capacity |
 | [VERIFICATION.md](VERIFICATION) | What has and has not been tested |
-| [ROADMAP.md](https://github.com/optimusprime-nn/open-network-observatory/blob/v0.1.17/ROADMAP.md) | Status of each area |
+| [ROADMAP.md](https://github.com/optimusprime-nn/open-network-observatory/blob/v0.1.18/ROADMAP.md) | Status of each area |
