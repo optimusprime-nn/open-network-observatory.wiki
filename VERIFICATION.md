@@ -32,7 +32,7 @@ Actual command logs are in [validation/](validation/). Local project paths are n
 
 Changes from the untouched archive: formatting, two Clippy suggestions (as_chunks and a collapsed condition), Cargo.lock, full Apache-2.0 terms with retained attribution, documentation, workflows and ignore/line-ending rules. Cargo remains version 0.1.0 despite the archive's v0.2.0 label. No protocol feature expansion, storage implementation or integrated API is claimed.
 
-Follow [GitHub setup](https://github.com/optimusprime-nn/open-network-observatory/blob/v0.1.18/GITHUB_SETUP.md) to publish. Verify the actual remote commit and Actions results before reporting success.
+Follow [GitHub setup](https://github.com/optimusprime-nn/open-network-observatory/blob/v0.1.19/GITHUB_SETUP.md) to publish. Verify the actual remote commit and Actions results before reporting success.
 
 ## Suite development round (November 4, 2026)
 

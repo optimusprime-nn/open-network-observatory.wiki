@@ -160,7 +160,7 @@ ONO runs as the unprivileged user `ono`, so ICMP is not available and
 discovery uses TCP probes and ARP. The config file is read-only for that user,
 so Settings in the dashboard cannot save; run `chown ono
 /usr/local/etc/ono/ono.toml` if you want to edit settings there. Logs go to
-`/var/log/messages`. More: [packaging/freebsd/README.md](https://github.com/optimusprime-nn/open-network-observatory/blob/v0.1.18/packaging/freebsd/README.md).
+`/var/log/messages`. More: [packaging/freebsd/README.md](https://github.com/optimusprime-nn/open-network-observatory/blob/v0.1.19/packaging/freebsd/README.md).
 
 ### OPNsense
 
@@ -319,6 +319,10 @@ Lines carrying traffic are coloured and animated. Useful controls:
 - **Infrastructure only**: show only routers, firewalls, switches and access
   points.
 - **Traffic: 1 min / 5 min / 15 min / 1 hour**: the traffic window.
+- **Link rates**: write each link's current rate along its line (from the
+  switch port counters when SNMP polls them, otherwise from flow data). A
+  link too short for its label shows it when you hover or select one of its
+  devices.
 - **All sites** and **Group by site**: one site, or sites clustered.
 - **Re-layout**, **Fit**, **Export PNG**.
 
@@ -973,10 +977,10 @@ version that answered.
 
 | Document | What it covers |
 | --- | --- |
-| [README.md](https://github.com/optimusprime-nn/open-network-observatory/blob/v0.1.18/README.md) | Feature list, commands, building from source |
+| [README.md](https://github.com/optimusprime-nn/open-network-observatory/blob/v0.1.19/README.md) | Feature list, commands, building from source |
 | [CONFIG.md](CONFIG) | Every `ono.toml` setting |
 | [OPNSENSE_FREEBSD.md](OPNSENSE_FREEBSD) | OPNsense and FreeBSD install, plugin, certificates, diagnosis |
-| [packaging/freebsd/README.md](https://github.com/optimusprime-nn/open-network-observatory/blob/v0.1.18/packaging/freebsd/README.md) | FreeBSD package layout and rc.d options |
+| [packaging/freebsd/README.md](https://github.com/optimusprime-nn/open-network-observatory/blob/v0.1.19/packaging/freebsd/README.md) | FreeBSD package layout and rc.d options |
 | [DEVICE_IMPORT.md](DEVICE_IMPORT) | CSV import and removing devices |
 | [PACKAGE_REPO.md](PACKAGE_REPO) | The signed package repository: add it to a firewall, how releases are published |
 | [PROXMOX.md](PROXMOX) | Proxmox VE token, certificate and what is read |
@@ -996,4 +1000,4 @@ version that answered.
 | [STORAGE.md](STORAGE) | Database, retention, recovery |
 | [BENCHMARKS.md](BENCHMARKS) | Measured capacity |
 | [VERIFICATION.md](VERIFICATION) | What has and has not been tested |
-| [ROADMAP.md](https://github.com/optimusprime-nn/open-network-observatory/blob/v0.1.18/ROADMAP.md) | Status of each area |
+| [ROADMAP.md](https://github.com/optimusprime-nn/open-network-observatory/blob/v0.1.19/ROADMAP.md) | Status of each area |
